@@ -1,0 +1,16 @@
+/* Light Theme — overrides the :root tokens in style.css */
+:root {
+  --color-primary:        #EEC9E9;
+  --color-primary-light:  #BAE6FF;
+  --color-background:     #DDF1FD;
+  --color-surface-mauve:  #BAE6FF;
+  --color-surface-pink:   #EEC9E9;
+  --color-surface-white:  #FFFFFF;
+  --color-stroke-app-bar: #844382;
+  --color-stroke-heading: #456281;
+  --color-text-primary:   #1A3530;
+  --color-text-secondary: #3A5E59;
+  --color-text-muted:     #5A8480;
+  --color-border:         #8ACEC3;
+  --color-divider:        #DAC7D4;
+}

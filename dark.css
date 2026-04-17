@@ -1,0 +1,16 @@
+/* Dark Theme — overrides the :root tokens in style.css */
+:root {
+  --color-primary:        #3A1F3A;
+  --color-primary-light:  #1C2D3A;
+  --color-background:     #0F1923;
+  --color-surface-mauve:  #1C2D3A;
+  --color-surface-pink:   #2A1A2A;
+  --color-surface-white:  #162030;
+  --color-stroke-app-bar: #844382;
+  --color-stroke-heading: #486272;
+  --color-text-primary:   #EDE0F5;
+  --color-text-secondary: #B0C4D0;
+  --color-text-muted:     #7A9098;
+  --color-border:         #3A6860;
+  --color-divider:        #4A3048;
+}

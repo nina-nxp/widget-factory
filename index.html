@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+<!-- Google Fonts: Teachers | Chewy | Delius -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Delius&family=Teachers:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- MDUI Stylesheet -->
+    <link rel="stylesheet" href="https://unpkg.com/mdui@2/mdui.css">
+    <!-- Your custom styles (loaded AFTER mdui so you can override) -->
+    <link rel="stylesheet" href="style.css">
+<!-- Theme CSS: loaded after style.css so it overrides the tokens -->
+<link id="theme-css" rel="stylesheet" href="light.css">
+<script>
+  // Apply saved theme immediately to prevent flash of wrong theme
+  (function() {
+    var saved = localStorage.getItem('theme');
+    if (saved === 'dark') {
+      document.getElementById('theme-css').href = 'dark.css';
+    }
+  })();
+</script>
+
+    <link rel="icon" href="favicon.ico">
+    <title>My Widget Store: Order</title>
+  </head>
+
+  <body onload="loadOrderPage(); loadTheme();">
+
+    <!--
+      COMPONENT 1: mdui-layout
+      Acts as the root layout container. It coordinates the top app bar
+      and main content area so they don't overlap each other.
+    -->
+    <mdui-layout>
+
+      <!--
+        COMPONENT 2: mdui-top-app-bar + mdui-top-app-bar-title
+        Material Design's standard page header/navigation bar.
+        Replaces the plain <h1> tag with a proper app bar.
+      -->
+      <mdui-top-app-bar>
+        <mdui-top-app-bar-title>🏭 My Widget Store</mdui-top-app-bar-title>
+  <mdui-icon-button
+    id="theme-btn"
+    icon="dark_mode"
+    onclick="toggleTheme()">
+  </mdui-icon-button>
+      </mdui-top-app-bar>
+
+      <!--
+        COMPONENT 3: mdui-layout-main
+        The primary content area. Automatically adjusts its top padding
+        to sit below the top app bar — no manual spacing needed.
+      -->
+      <mdui-layout-main>
+        <div class="page-content">
+
+          <h2 class="page-subtitle">Choose Your Widgets</h2>
+
+          <!-- Grid container for all four widget cards -->
+          <div class="widgets-grid">
+
+            <!--
+              COMPONENT 4: mdui-card (variant="elevated")
+              Replaces plain <div class="widget">. The "elevated" variant
+              adds a Material Design drop shadow for depth.
+              Each card holds the product image, details, and controls.
+            -->
+
+            <!-- ── Toy Boat ── -->
+            <mdui-card class="widget-card" variant="elevated">
+              <img class="widget-image" src="images/toyboat.jpg" alt="Toy Boat">
+              <div class="widget-info">
+                <h2 class="widget-name">Toy Boat</h2>
+                <p class="widget-price">$15.99</p>
+                <p class="widget-rating">⭐ 4.6 / 5</p>
+                <div class="widget-controls">
+                  <!--
+                    COMPONENT 5: mdui-text-field
+                    Replaces <input type="number">. Provides a Material Design
+                    floating label text field. The id is kept the same so
+                    script.js can still read the value with getElementById().
+                  -->
+                  <mdui-text-field
+                    label="Quantity"
+                    type="number"
+                    id="toyboat_quantity"
+                    min="0"
+                    max="10"
+                    value="0">
+                  </mdui-text-field>
+                  <div class="color-picker-wrapper">
+                    <label class="color-label" for="toyboat_color">Color</label>
+                    <input type="color" id="toyboat_color">
+                  </div>
+                </div>
+              </div>
+            </mdui-card>
+
+            <!-- ── Paper Plane ── -->
+            <mdui-card class="widget-card" variant="elevated">
+              <img class="widget-image" src="images/paperplane.jpg" alt="Paper Plane">
+              <div class="widget-info">
+                <h2 class="widget-name">Paper Plane</h2>
+                <p class="widget-price">$8.52</p>
+                <p class="widget-rating">⭐ 3.8 / 5</p>
+                <div class="widget-controls">
+                  <mdui-text-field
+                    label="Quantity"
+                    type="number"
+                    id="paperplane_quantity"
+                    min="0"
+                    max="10"
+                    value="0">
+                  </mdui-text-field>
+                  <div class="color-picker-wrapper">
+                    <label class="color-label" for="paperplane_color">Color</label>
+                    <input type="color" id="paperplane_color">
+                  </div>
+                </div>
+              </div>
+            </mdui-card>
+
+            <!-- ── Stuffed Animal ── -->
+            <mdui-card class="widget-card" variant="elevated">
+              <img class="widget-image" src="images/stuffedanimal.jpg" alt="Stuffed Animal">
+              <div class="widget-info">
+                <h2 class="widget-name">Stuffed Animal</h2>
+                <p class="widget-price">$9.13</p>
+                <p class="widget-rating">⭐ 4.9 / 5</p>
+                <div class="widget-controls">
+                  <mdui-text-field
+                    label="Quantity"
+                    type="number"
+                    id="stuffedanimal_quantity"
+                    min="0"
+                    max="10"
+                    value="0">
+                  </mdui-text-field>
+                  <div class="color-picker-wrapper">
+                    <label class="color-label" for="stuffedanimal_color">Color</label>
+                    <input type="color" id="stuffedanimal_color">
+                  </div>
+                </div>
+              </div>
+            </mdui-card>
+
+            <!-- ── Train Car ── -->
+            <mdui-card class="widget-card" variant="elevated">
+              <img class="widget-image" src="images/traincar.jpg" alt="Train Car">
+              <div class="widget-info">
+                <h2 class="widget-name">Train Car</h2>
+                <p class="widget-price">$25.00</p>
+                <p class="widget-rating">⭐ 2.4 / 5</p>
+                <div class="widget-controls">
+                  <mdui-text-field
+                    label="Quantity"
+                    type="number"
+                    id="traincar_quantity"
+                    min="0"
+                    max="10"
+                    value="0">
+                  </mdui-text-field>
+                  <div class="color-picker-wrapper">
+                    <label class="color-label" for="traincar_color">Color</label>
+                    <input type="color" id="traincar_color">
+                  </div>
+                </div>
+              </div>
+            </mdui-card>
+
+          </div><!-- /.widgets-grid -->
+
+          <!--
+            COMPONENT 6: mdui-button (variant="filled")
+            Replaces <input type="button">. "filled" is the highest-emphasis
+            Material Design button style — perfect for a primary CTA like checkout.
+            onclick is preserved exactly so script.js still works.
+          -->
+          <div class="checkout-section">
+            <mdui-button variant="filled" onclick="gotoShippingPage()">
+              Check Out
+            </mdui-button>
+          </div>
+
+          <!-- Attributions — unchanged -->
+          <div class="attribution-section">
+            <p class="attribution">"<a rel="noopener noreferrer" href="https://www.flickr.com/photos/51638848@N00/3694330089">Toy boat</a>" by <a rel="noopener noreferrer" href="https://www.flickr.com/photos/51638848@N00">Jon Olav</a>, "<a rel="noopener noreferrer" href="https://www.flickr.com/photos/54133975@N08/20095707950">Cruelty to st￭ animals? #dogtoy #hungouttodry</a>" by <a rel="noopener noreferrer" href="https://www.flickr.com/photos/54133975@N08">Fresh On The Net</a>, "<a rel="noopener noreferrer" href="https://www.flickr.com/photos/99424477@N04/10562534896">Wooden toy train</a>" by <a rel="noopener noreferrer" href="https://www.flickr.com/photos/99424477@N04">prague.czech.photo</a>, and "<a rel="noopener noreferrer" href="https://www.flickr.com/photos/25368895@N00/3129971362">JAL Paper Plane</a>" by <a rel="noopener noreferrer" href="https://www.flickr.com/photos/25368895@N00">ayustety</a> are licensed under <a rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/2.0/?ref=openverse">CC BY 2.0 <img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" style="height: 1em; margin-right: 0.125em; display: inline;"><img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" style="height: 1em; margin-right: 0.125em; display: inline;"></a>.</p>
+            <p class="attribution">"<a rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/4.0/">1fec.svg</a>" by <a rel="noopener noreferrer" href="https://github.com/twitter/twemoji">Twitter Twemoji</a> is licensed under <a rel="noopener noreferrer" href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 <img src="https://mirrors.creativecommons.org/presskit/icons/cc.svg" style="height: 1em; margin-right: 0.125em; display: inline;"><img src="https://mirrors.creativecommons.org/presskit/icons/by.svg" style="height: 1em; margin-right: 0.125em; display: inline;"></a>.</p>
+          </div>
+
+        </div><!-- /.page-content -->
+      </mdui-layout-main>
+
+    </mdui-layout>
+
+    <!-- MDUI JavaScript — loaded at end of body so it doesn't block rendering -->
+    <script src="https://unpkg.com/mdui@2/mdui.global.js"></script>
+    <!-- Your scripts AFTER mdui so MDUI components are ready -->
+    <script src="widgets_data.js"></script>
+    <script src="shipping_data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>

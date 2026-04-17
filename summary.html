@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+<!-- Google Fonts: Teachers | Chewy | Delius -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Delius&family=Teachers:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- MDUI Stylesheet -->
+    <link rel="stylesheet" href="https://unpkg.com/mdui@2/mdui.css">
+    <!-- Your custom styles (loaded AFTER mdui so you can override) -->
+    <link rel="stylesheet" href="style.css">
+<!-- Theme CSS: loaded after style.css so it overrides the tokens -->
+<link id="theme-css" rel="stylesheet" href="light.css">
+<script>
+  // Apply saved theme immediately to prevent flash of wrong theme
+  (function() {
+    var saved = localStorage.getItem('theme');
+    if (saved === 'dark') {
+      document.getElementById('theme-css').href = 'dark.css';
+    }
+  })();
+</script>
+
+    <link rel="icon" href="favicon.ico">
+    <title>My Widget Store: Summary</title>
+  </head>
+
+  <body onload="loadSummaryPage(); loadTheme();">
+
+    <mdui-layout>
+
+      <!-- Consistent top app bar across all pages -->
+      <mdui-top-app-bar>
+        <mdui-top-app-bar-title>🏭 My Widget Store</mdui-top-app-bar-title>
+  <mdui-icon-button
+    id="theme-btn"
+    icon="dark_mode"
+    onclick="toggleTheme()">
+  </mdui-icon-button>
+      </mdui-top-app-bar>
+
+      <mdui-layout-main>
+        <div class="page-content">
+
+          <!--
+            CARD 1: Order Confirmation Banner
+            A filled card (more prominent surface) to celebrate
+            the completed order with a success message.
+          -->
+          <mdui-card class="confirmation-card" variant="filled">
+            <div class="confirmation-content">
+              <span class="confirmation-icon">🎉</span>
+              <div>
+                <h2 class="confirmation-title">Order in!</h2>
+                <p class="confirmation-message">
+                  Thanks for shopping at My Widget Store.
+                  Your business is greatly appreciated!
+                </p>
+              </div>
+            </div>
+          </mdui-card>
+
+          <!--
+            CARD 2: Order Summary Table
+            An elevated card housing the full order breakdown table.
+            ALL id attributes are preserved exactly so script.js
+            can populate each cell without any changes.
+          -->
+          <mdui-card class="summary-card" variant="elevated">
+            <div class="summary-inner">
+
+              <h3 class="summary-section-title">🧾 Order Summary</h3>
+
+              <!--
+                HTML <table> is the most semantic choice for tabular
+                order data. We style it to match Material Design
+                aesthetics via CSS rather than replacing it with a
+                component — MDUI doesn't have a dedicated table component.
+              -->
+              <div class="table-wrapper">
+                <table class="summary-table">
+                  <thead>
+                    <tr>
+                      <th>Product</th>
+                      <th>Color</th>
+                      <th>Unit Price</th>
+                      <th>Quantity</th>
+                      <th>Subtotal</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td>🚢 Toy Boat</td>
+                      <td id="toyboat_color"></td>
+                      <td>\$15.99</td>
+                      <td id="toyboat_quantity">—</td>
+                      <td id="toyboat_subtotal">—</td>
+                    </tr>
+                    <tr>
+                      <td>✈️ Paper Plane</td>
+                      <td id="paperplane_color"></td>
+                      <td>\$8.52</td>
+                      <td id="paperplane_quantity">—</td>
+                      <td id="paperplane_subtotal">—</td>
+                    </tr>
+                    <tr>
+                      <td>🧸 Stuffed Animal</td>
+                      <td id="stuffedanimal_color"></td>
+                      <td>\$9.13</td>
+                      <td id="stuffedanimal_quantity">—</td>
+                      <td id="stuffedanimal_subtotal">—</td>
+                    </tr>
+                    <tr>
+                      <td>🚂 Train Car</td>
+                      <td id="traincar_color"></td>
+                      <td>\$25.00</td>
+                      <td id="traincar_quantity">—</td>
+                      <td id="traincar_subtotal">—</td>
+                    </tr>
+                  </tbody>
+
+                  <!--
+                    mdui-divider visually separates the product rows
+                    from the shipping and total rows — acting like
+                    a Material Design section divider inside the table.
+                    Note: placed outside tbody/thead as a table row.
+                  -->
+                  <tbody class="summary-totals">
+                    <tr class="shipping-row">
+                      <td>
+                        🚚 Shipping
+                        (<span id="shipping_speed"></span>)
+                      </td>
+                      <td></td>
+                      <td></td>
+                      <td></td>
+                      <td id="shipping_subtotal">—</td>
+                    </tr>
+                    <tr class="total-row">
+                      <td><strong>Total</strong></td>
+                      <td></td>
+                      <td></td>
+                      <td id="total_quantity"><strong>—</strong></td>
+                      <td id="total_cost"><strong>—</strong></td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div><!-- /.table-wrapper -->
+
+            </div><!-- /.summary-inner -->
+          </mdui-card>
+
+          <!--
+            CARD 3: Shipping & Delivery Info
+            A separate card for the shipping address and
+            expected arrival date — keeps concerns separated
+            and matches the card-per-section MD pattern.
+            All span ids are preserved for script.js.
+          -->
+          <mdui-card class="delivery-card" variant="outlined">
+            <div class="delivery-inner">
+
+              <h3 class="summary-section-title">📦 Delivery Information</h3>
+
+              <mdui-divider></mdui-divider>
+
+              <div class="delivery-details">
+                <div class="delivery-row">
+                  <span class="delivery-label">Shipping to:</span>
+                  <span class="delivery-value">
+                    <span id="address"></span>
+                    <span id="city"></span>,
+                    <span id="state"></span>
+                    <span id="zip"></span>
+                  </span>
+                </div>
+                <div class="delivery-row">
+                  <span class="delivery-label">Estimated arrival:</span>
+                  <span class="delivery-value" id="arrival_date">TBD</span>
+                </div>
+              </div>
+
+            </div><!-- /.delivery-inner -->
+          </mdui-card>
+
+          <!--
+            "Shop Again" button — a tonal button (medium emphasis)
+            that links back to the order page so the user can
+            start a new order without needing the browser back button.
+          -->
+          <div class="shop-again-section">
+            <mdui-button variant="tonal" onclick="window.location.href='index.html'">
+              🛍️ Shop Again
+            </mdui-button>
+          </div>
+
+        </div><!-- /.page-content -->
+</div><!-- /.page-content -->
+      </mdui-layout-main>
+
+    </mdui-layout>
+
+    <!-- MDUI JavaScript — MUST be at end of body -->
+    <script src="https://unpkg.com/mdui@2/mdui.global.js"></script>
+    <!-- Your scripts AFTER mdui -->
+    <script src="widgets_data.js"></script>
+    <script src="shipping_data.js"></script>
+    <script src="script.js"></script>
+
+  </body>
+</html>

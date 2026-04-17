@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+<!-- Google Fonts: Teachers | Chewy | Delius -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chewy&family=Delius&family=Teachers:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- MDUI Stylesheet -->
+    <link rel="stylesheet" href="https://unpkg.com/mdui@2/mdui.css">
+    <!-- Your custom styles (loaded AFTER mdui so you can override) -->
+    <link rel="stylesheet" href="style.css">
+<!-- Theme CSS: loaded after style.css so it overrides the tokens -->
+<link id="theme-css" rel="stylesheet" href="light.css">
+<script>
+  // Apply saved theme immediately to prevent flash of wrong theme
+  (function() {
+    var saved = localStorage.getItem('theme');
+    if (saved === 'dark') {
+      document.getElementById('theme-css').href = 'dark.css';
+    }
+  })();
+</script>
+
+    <link rel="icon" href="favicon.ico">
+    <title>My Widget Store: Shipping</title>
+  </head>
+
+  <body onload="loadShippingPage(); loadTheme();">
+
+    <mdui-layout>
+
+      <!-- Consistent top app bar across all pages -->
+      <mdui-top-app-bar>
+        <mdui-top-app-bar-title>🏭 My Widget Store</mdui-top-app-bar-title>
+  <mdui-icon-button
+    id="theme-btn"
+    icon="dark_mode"
+    onclick="toggleTheme()">
+  </mdui-icon-button>
+      </mdui-top-app-bar>
+
+      <mdui-layout-main>
+        <div class="page-content">
+
+          <h2 class="page-subtitle">Shipping Details</h2>
+
+          <!--
+            Wrapping the form in a single mdui-card keeps things
+            visually grouped — one clean Material Design surface
+            for the entire checkout form.
+          -->
+          <mdui-card class="shipping-card" variant="elevated">
+            <div class="shipping-form">
+
+              <h3 class="form-section-title">📍 Address</h3>
+
+              <div class="address-fields">
+
+                <!--
+                  mdui-text-field replaces all four <input type="text"> fields.
+                  All original id and name attributes are preserved exactly
+                  so script.js can still read their values without any changes.
+                -->
+
+                <!-- Full-width street address row -->
+                <mdui-text-field
+                  label="Street Address"
+                  type="text"
+                  id="address"
+                  name="address"
+                  placeholder="123 Main St"
+                  class="field-full">
+                </mdui-text-field>
+
+                <!-- City / State / ZIP on one row -->
+                <div class="address-row">
+                  <mdui-text-field
+                    label="City"
+                    type="text"
+                    id="city"
+                    name="city"
+                    placeholder="Irvine"
+                    class="field-city">
+                  </mdui-text-field>
+
+                  <mdui-text-field
+                    label="State"
+                    type="text"
+                    id="state"
+                    name="state"
+                    placeholder="CA"
+                    class="field-state">
+                  </mdui-text-field>
+
+                  <mdui-text-field
+                    label="ZIP Code"
+                    type="text"
+                    id="zip"
+                    name="zip"
+                    placeholder="92617"
+                    class="field-zip">
+                  </mdui-text-field>
+                </div>
+
+              </div><!-- /.address-fields -->
+
+              <h3 class="form-section-title">🚚 Shipping Speed</h3>
+
+              <!--
+                mdui-select replaces the native <select> element.
+                mdui-menu-item replaces each <option>.
+                id="shipping_speed" and all value attributes are preserved
+                exactly so script.js still reads the selection correctly.
+                default value="standard" mirrors the original middle option.
+              -->
+              <mdui-select
+                label="Shipping Speed"
+                id="shipping_speed"
+                name="shipping"
+                value="standard"
+                class="shipping-select">
+                <mdui-menu-item value="express">
+                  🚀 Express Shipping (1 day, $15.99)
+                </mdui-menu-item>
+                <mdui-menu-item value="standard">
+                  📦 Standard Shipping (5 days, $3.99)
+                </mdui-menu-item>
+                <mdui-menu-item value="slow">
+                  🐢 Slow Shipping (10 days, $0.99)
+                </mdui-menu-item>
+              </mdui-select>
+
+              <!-- Place Order Button -->
+              <div class="place-order-section">
+                <mdui-button variant="filled" onclick="gotoSummaryPage()">
+                  Place Order
+                </mdui-button>
+              </div>
+
+            </div><!-- /.shipping-form -->
+          </mdui-card>
+
+          <!--
+            Loading indicator section.
+            id="loading_progress" and the hidden attribute are both preserved
+            so script.js can toggle visibility exactly as before
+            (e.g. document.getElementById('loading_progress').hidden = false).
+
+            NEW: mdui-linear-progress replaces the plain text "Placing order..."
+            with a proper animated Material Design progress bar.
+          -->
+          <div id="loading_progress" hidden>
+            <mdui-card class="loading-card" variant="filled">
+              <div class="loading-content">
+                <p class="loading-text">⏳ Placing your order...</p>
+                <!--
+                  mdui-linear-progress with no value attribute = indeterminate
+                  mode, meaning it animates indefinitely — perfect for a
+                  "we don't know exactly how long" loading state.
+                -->
+                <mdui-linear-progress></mdui-linear-progress>
+              </div>
+            </mdui-card>
+          </div>
+
+        </div><!-- /.page-content -->
+      </mdui-layout-main>
+
+    </mdui-layout>
+
+    <!-- MDUI JavaScript — loaded at end of body -->
+    <script src="https://unpkg.com/mdui@2/mdui.global.js"></script>
+    <script src="widgets_data.js"></script>
+    <script src="shipping_data.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
